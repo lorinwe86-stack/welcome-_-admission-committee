@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome – Sham Mohammad Hawaj</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f4f7f6 0%, #e0eafc 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+        .card {
+            background: #ffffff;
+            padding: 35px 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+        }
+        h2 {
+            color: #1e3a8a;
+            margin-top: 0;
+            font-size: 23px;
+        }
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #4b5563;
+            margin-bottom: 25px;
+        }
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 45px;
+        }
+        button {
+            padding: 11px 22px;
+            font-size: 15px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .btn-primary {
+            background-color: #2563eb;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+            transform: scale(1.03);
+        }
+        .btn-yes {
+            background-color: #10b981;
+            color: white;
+        }
+        .btn-yes:hover {
+            background-color: #059669;
+            transform: scale(1.05);
+        }
+        .btn-no {
+            background-color: #ef4444;
+            color: white;
+            position: relative;
+        }
+        .cat-icon {
+            font-size: 58px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <!-- Step 1: Welcome -->
+        <div id="step1">
+            <h2>Dear Admissions Committee,</h2>
+            <p>Welcome to my interactive profile! I am <strong>Sham Mohammad Hawaj</strong>, an aspiring Informatics Engineering student. Thank you for taking a moment to review my work.</p>
+            <div class="btn-container">
+                <button class="btn-primary" onclick="nextStep(1, 2)">Start Short Review</button>
+            </div>
+        </div>
+
+        <!-- Step 2: Question 1 -->
+        <div id="step2" class="hidden">
+            <h2>Question 1 of 3</h2>
+            <p>How did you find my motivation letter?</p>
+            <div class="btn-container">
+                <button class="btn-primary" onclick="nextStep(2, 3)">Sincere &amp; Clear</button>
+                <button class="btn-primary" onclick="nextStep(2, 3)">Very Good</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Question 2 -->
+        <div id="step3" class="hidden">
+            <h2>Question 2 of 3</h2>
+            <p>How did you find my achievements, volunteering, and activities?</p>
+            <div class="btn-container">
+                <button class="btn-primary" onclick="nextStep(3, 4)">Impressive</button>
+                <button class="btn-primary" onclick="nextStep(3, 4)">Strong Effort</button>
+            </div>
+        </div>
+
+        <!-- Step 4: Question 3 -->
+        <div id="step4" class="hidden">
+            <h2>Question 3 of 3</h2>
+            <p>Did you feel my passion for Informatics Engineering through my profile?</p>
+            <div class="btn-container">
+                <button class="btn-primary" onclick="nextStep(4, 5)">Definitely Yes!</button>
+                <button class="btn-primary" onclick="nextStep(4, 5)">Very Clearly</button>
+            </div>
+        </div>
+
+        <!-- Step 5: Thank You Message -->
+        <div id="step5" class="hidden">
+            <h2>Thank You!</h2>
+            <p>Thank you very much for answering these questions, and thank you so much for your valuable time reading my documents and reviewing my application.</p>
+            <div class="btn-container">
+                <button class="btn-primary" onclick="nextStep(5, 6)">One Last Question...</button>
+            </div>
+        </div>
+
+        <!-- Step 6: Final Question with Scared Cat & Escaping Button -->
+        <div id="step6" class="hidden">
+            <span class="cat-icon">🙀</span>
+            <h2>Final Question</h2>
+            <p>Have I been accepted into the scholarship?</p>
+            <div class="btn-container" style="height: 90px; align-items: center;">
+                <button class="btn-yes" onclick="accepted()">Yes! 🎉</button>
+                <button class="btn-no" id="noBtn" onmouseover="moveButton()" ontouchstart="moveButton()">No</button>
+            </div>
+        </div>
+
+        <!-- Step 7: Celebration -->
+        <div id="step7" class="hidden">
+            <span class="cat-icon">😻</span>
+            <h2>Thank You So Much!</h2>
+            <p>I promise to work my hardest, make you proud, and contribute positively to your university community!</p>
+        </div>
+    </div>
+
+    <script>
+        function nextStep(current, next) {
+            document.getElementById('step' + current).classList.add('hidden');
+            document.getElementById('step' + next).classList.remove('hidden');
+        }
+
+        function moveButton() {
+            var noBtn = document.getElementById('noBtn');
+            var maxX = 140;
+            var maxY = 55;
+            var randomX = Math.floor(Math.random() * (maxX * 2)) - maxX;
+            var randomY = Math.floor(Math.random() * (maxY * 2)) - maxY;
+            noBtn.style.transform = 'translate(' + randomX + 'px, ' + randomY + 'px)';
+        }
+
+        function accepted() {
+            document.getElementById('step6').classList.add('hidden');
+            document.getElementById('step7').classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>
